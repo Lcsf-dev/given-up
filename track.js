@@ -1,4 +1,6 @@
-// Tempos relativos ao MP3 de 50,40 s, recortado a partir de 02:17,92.
+// Dados da apresentação, consultados por timeline.js e app.js.
+// Todos os segundos são contados a partir do início do MP3 de 50,40 s.
+// Esse recorte começa em 02:17,92 na faixa original.
 globalThis.codePlayerTrack = {
   audio: 'audio/given-up-trecho.mp3',
   duration: 50.4,
@@ -6,9 +8,13 @@ globalThis.codePlayerTrack = {
   hold: {
     start: 8.56,
     end: 25.76,
+    // Índice em cues, contando a primeira linha como zero.
     line: 6,
   },
   // Cada entrada é [instante de início, duração da digitação, texto exibido].
+  // Mantenha as entradas em ordem pelo instante de início. A indentação dentro
+  // das aspas é visível no editor e representa o recuo no código da apresentação.
+  // Uma duração zero mostra a linha toda de uma vez. Texto vazio cria uma linha em branco.
   cues: [
     [0.0, 0.55, '// LINKIN PARK · GIVEN UP'],
     [0.55, 0.85, 'async function givenUp() {'],

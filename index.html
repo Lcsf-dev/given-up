@@ -9,7 +9,8 @@
       name="description"
       content="Uma apresentação interativa de JavaScript inspirada em Given Up. Aperte Play e veja a música em código."
     />
-    <!-- Esses metadados fornecem a capa para a prévia do link compartilhado. -->
+    <!-- Aplicativos de mensagem leem estes metadados para montar a prévia.
+         A URL da capa é absoluta para que funcione fora do site. -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content="Given Up · Code Player" />
@@ -18,11 +19,17 @@
       content="Uma apresentação interativa de JavaScript inspirada em Given Up. Aperte Play e veja a música em código."
     />
     <meta property="og:url" content="https://lcsf-dev.github.io/given-up/" />
-    <meta property="og:image" content="https://lcsf-dev.github.io/given-up/compartilhar.jpg" />
+    <meta
+      property="og:image"
+      content="https://lcsf-dev.github.io/given-up/compartilhar.jpg"
+    />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Given Up · Code Player, com código animado e o cronômetro da apresentação." />
+    <meta
+      property="og:image:alt"
+      content="Given Up · Code Player, com código animado e o cronômetro da apresentação."
+    />
     <link rel="icon" type="image/png" href="favicon.png" />
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -34,9 +41,14 @@
         </a>
         <span class="edition">
           Feito por
-          <a href="https://github.com/Lcsf-dev" target="_blank" rel="noopener noreferrer">Lucas Fernandes</a>
+          <a
+            href="https://github.com/Lcsf-dev"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Lucas Fernandes</a>
         </span>
       </header>
+      <!-- Identificação da faixa, independente dos controles do player. -->
       <section class="intro">
         <div>
           <p class="eyebrow">MÚSICA EM JAVASCRIPT</p>
@@ -46,18 +58,17 @@
         <div class="intro-note">
           <span class="tag">INTERATIVO</span>
           <p>
-            Uma voz.<br />Dezessete segundos.<br /><span
-              >Uma linha que espera.</span
-            >
+            Uma voz.<br />Dezessete segundos.<br /><span>Uma linha que espera.</span>
           </p>
         </div>
       </section>
+      <!-- Os IDs dentro do player conectam os controles e os painéis a app.js. -->
       <section class="player" id="player" aria-label="Apresentação de código">
         <div class="editor-top">
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
-          <span class="file-tab"><b>JS</b> sustain.js</span
-          ><span class="editor-meta">GIVEN UP · LINKIN PARK</span
-          ><button
+          <span class="file-tab"><b>JS</b> sustain.js</span>
+          <span class="editor-meta">GIVEN UP · LINKIN PARK</span>
+          <button
             class="icon-button"
             id="fullscreen"
             title="Tela cheia"
@@ -71,12 +82,14 @@
           <strong id="phase">ready</strong>
         </div>
         <div class="stage" id="stage">
-          <!-- O player preenche a área de código e atualiza o painel conforme o áudio avança. -->
+          <!-- app.js cria as linhas em #code e mostra o painel de desempenho
+               apenas durante a janela do grito definida em track.js. -->
           <div class="code" id="code" aria-label="Código animado"></div>
           <aside class="performance" id="performance" hidden>
             <div class="performance-heading">
-              <span class="live-dot"></span><b>PERFORMANCE</b
-              ><span id="await-state">AWAITING</span>
+              <span class="live-dot"></span>
+              <b>PERFORMANCE</b>
+              <span id="await-state">AWAITING</span>
             </div>
             <div class="call">
               voice.<span>scream</span>()
@@ -87,14 +100,18 @@
             </div>
             <div class="bars" id="bars" aria-hidden="true"></div>
             <div class="ticks">
-              <span>0</span><span>5</span><span>10</span><span>15</span
-              ><span id="hold-tick"></span>
+              <span>0</span>
+              <span>5</span>
+              <span>10</span>
+              <span>15</span>
+              <span id="hold-tick"></span>
             </div>
             <div class="watch">
               WATCH <span>voice.calls = <b>1</b></span>
             </div>
             <div class="milestones" id="milestones"></div>
           </aside>
+          <!-- Este botão é a primeira interação que solicita a reprodução do MP3. -->
           <div class="start-overlay" id="start-overlay">
             <button
               id="hero-play"
@@ -108,22 +125,24 @@
                 aria-hidden="true"
               >
                 <path d="M3 2L22 14L3 26Z" fill="currentColor" />
-              </svg></button
-            ><span>APERTE PLAY PARA EXECUTAR</span>
+              </svg>
+            </button>
+            <span>APERTE PLAY PARA EXECUTAR</span>
           </div>
         </div>
+        <!-- Saída visual da apresentação. O estado é atualizado por app.js. -->
         <div class="terminal">
           <div class="terminal-tabs">
-            <b>TERMINAL</b><span>OUTPUT</span
-            ><span class="terminal-state" id="terminal-state">PRONTO</span>
+            <b>TERMINAL</b>
+            <span>OUTPUT</span>
+            <span class="terminal-state" id="terminal-state">PRONTO</span>
           </div>
           <div id="terminal-output">
-            <span class="prompt">›</span> node sustain.js<span
-              class="terminal-cursor"
-              >▌</span
-            >
+            <span class="prompt">›</span> node sustain.js<span class="terminal-cursor">▌</span>
           </div>
         </div>
+        <!-- A barra #seek envia a posição ao áudio. #timecode apresenta
+             o mesmo tempo em formato de relógio. -->
         <div class="transport">
           <button class="primary" id="play" aria-label="Reproduzir apresentação">
             <span id="play-symbol" aria-hidden="true">▶</span>
@@ -149,8 +168,24 @@
             />
           </label>
           <span class="timecode" id="timecode">00:00 / 00:50</span>
-          <button class="secondary" id="mute" aria-label="Silenciar áudio" aria-pressed="false" title="Silenciar áudio">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button
+            class="secondary"
+            id="mute"
+            aria-label="Silenciar áudio"
+            aria-pressed="false"
+            title="Silenciar áudio"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
               <path d="M11 5 6 9H3v6h3l5 4Z" />
               <path class="volume-waves" d="M15 9a4.2 4.2 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12" />
               <path class="volume-cross" d="m16 9 6 6m0-6-6 6" />
@@ -159,22 +194,22 @@
           <button class="secondary" id="focus" title="Modo foco">Foco</button>
         </div>
       </section>
+      <!-- aria-live anuncia mensagens como pausa e conclusão sem mover o foco. -->
       <div class="below-player">
-        <span
-          ><i class="status-dot"></i
-          ><span id="status" role="status" aria-live="polite"
-            >Pronto para executar.</span
-          ></span
-        ><span>HTML + CSS + JAVASCRIPT</span>
+        <span>
+          <i class="status-dot"></i>
+          <span id="status" role="status" aria-live="polite">Pronto para executar.</span>
+        </span>
+        <span>HTML + CSS + JAVASCRIPT</span>
       </div>
       <footer>
-        <span
-          >Uma homenagem em código. Sem vínculo oficial com o Linkin Park.</span
-        >
+        <span>Uma homenagem em código. Sem vínculo oficial com o Linkin Park.</span>
       </footer>
     </main>
+    <!-- app.js atribui o MP3 e usa currentTime como referência da animação. -->
     <audio id="audio" preload="metadata"></audio>
-    <!-- Carrega os dados e a linha do tempo antes de conectar os controles. -->
+    <!-- defer espera o HTML ser lido e preserva a ordem abaixo. Primeiro vêm
+         os dados, depois o cálculo do estado e por fim a interface. -->
     <script src="track.js" defer></script>
     <script src="timeline.js" defer></script>
     <script src="app.js" defer></script>
