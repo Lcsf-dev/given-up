@@ -2,6 +2,8 @@
 
 Uma homenagem ao Linkin Park em HTML, CSS e JavaScript. O player sincroniza um trecho de **Given Up** com linhas de código animadas. Durante o grito de Chester Bennington, o painel acompanha a duração com precisão de centésimos de segundo.
 
+[![Tela inicial do Given Up Code Player com os controles de reprodução](apresentacao.png)](https://lcsf-dev.github.io/given-up/)
+
 ## ▶️ Como abrir
 
 1. Abra `index.html` no navegador. Se preferir, sirva a pasta com a extensão Live Server do VS Code.
