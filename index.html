@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0a0a10" />
+    <title>Given Up · Code Player</title>
+    <meta
+      name="description"
+      content="Uma apresentação interativa de JavaScript inspirada em Given Up. Aperte Play e veja a música em código."
+    />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="./" aria-label="Página inicial do Code Player">
+          <span class="brand-mark">&lt;/&gt;</span> CODE / PLAYER
+        </a>
+        <span class="edition">
+          Feito por
+          <a href="https://github.com/Lcsf-dev" target="_blank" rel="noopener noreferrer">Lucas Fernandes</a>
+          <span class="spark" aria-hidden="true">✦</span>
+        </span>
+      </header>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">MÚSICA EM JAVASCRIPT</p>
+          <h1>Given Up<span>.</span></h1>
+          <p class="artist">LINKIN PARK <span>/</span> CHESTER BENNINGTON</p>
+        </div>
+        <div class="intro-note">
+          <span class="tag">INTERATIVO</span>
+          <p>
+            Uma voz.<br />Dezessete segundos.<br /><span
+              >Uma linha que espera.</span
+            >
+          </p>
+        </div>
+      </section>
+      <section class="player" id="player" aria-label="Apresentação de código">
+        <div class="editor-top">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="file-tab"><b>JS</b> sustain.js</span
+          ><span class="editor-meta">GIVEN UP · LINKIN PARK</span
+          ><button
+            class="icon-button"
+            id="fullscreen"
+            title="Tela cheia"
+            aria-label="Abrir em tela cheia"
+          >
+            ⛶
+          </button>
+        </div>
+        <div class="breadcrumbs">
+          sustain.js <span>/</span> givenUp <span>/</span>
+          <strong id="phase">ready</strong>
+        </div>
+        <div class="stage" id="stage">
+          <!-- O player preenche a área de código e atualiza o painel conforme o áudio avança. -->
+          <div class="code" id="code" aria-label="Código animado"></div>
+          <aside class="performance" id="performance" hidden>
+            <div class="performance-heading">
+              <span class="live-dot"></span><b>PERFORMANCE</b
+              ><span id="await-state">AWAITING</span>
+            </div>
+            <div class="call">
+              voice.<span>scream</span>()
+              <small id="promise-state">pending</small>
+            </div>
+            <div class="timer" id="timer">
+              00:00<span>.00</span><small>s</small>
+            </div>
+            <div class="bars" id="bars" aria-hidden="true"></div>
+            <div class="ticks">
+              <span>0</span><span>5</span><span>10</span><span>15</span
+              ><span id="hold-tick"></span>
+            </div>
+            <div class="watch">
+              WATCH <span>voice.calls = <b>1</b></span>
+            </div>
+            <div class="milestones" id="milestones"></div>
+          </aside>
+          <div class="start-overlay" id="start-overlay">
+            <button
+              id="hero-play"
+              class="hero-play"
+              aria-label="Iniciar apresentação"
+            >
+              <svg
+                width="27"
+                height="30"
+                viewBox="0 0 24 28"
+                aria-hidden="true"
+              >
+                <path d="M3 2L22 14L3 26Z" fill="currentColor" />
+              </svg></button
+            ><span>APERTE PLAY PARA EXECUTAR</span>
+          </div>
+        </div>
+        <div class="terminal">
+          <div class="terminal-tabs">
+            <b>TERMINAL</b><span>OUTPUT</span
+            ><span class="terminal-state" id="terminal-state">PRONTO</span>
+          </div>
+          <div id="terminal-output">
+            <span class="prompt">›</span> node sustain.js<span
+              class="terminal-cursor"
+              >▌</span
+            >
+          </div>
+        </div>
+        <div class="transport">
+          <button class="primary" id="play" aria-label="Reproduzir">
+            ▶ <span>Play</span></button
+          ><button
+            class="secondary"
+            id="restart"
+            aria-label="Reiniciar apresentação"
+            title="Reiniciar"
+          >
+            ↺</button
+          ><label class="scrub"
+            ><span class="sr-only">Posição da apresentação</span
+            ><input
+              id="seek"
+              type="range"
+              min="0"
+              max="50.4"
+              step="0.05"
+              value="0" /></label
+          ><span class="timecode" id="timecode">00:00 / 00:50</span
+          ><button class="secondary" id="mute" aria-pressed="false">Som</button
+          ><button class="secondary" id="focus" title="Modo foco">Foco</button>
+        </div>
+      </section>
+      <div class="below-player">
+        <span
+          ><i class="status-dot"></i
+          ><span id="status" role="status" aria-live="polite"
+            >Pronto para executar.</span
+          ></span
+        ><span>HTML + CSS + JAVASCRIPT</span>
+      </div>
+      <footer>
+        <span
+          >Uma homenagem em código. Sem vínculo oficial com o Linkin Park.</span
+        >
+      </footer>
+    </main>
+    <audio id="audio" preload="metadata"></audio>
+    <!-- Carrega os dados e a linha do tempo antes de conectar os controles. -->
+    <script src="track.js" defer></script>
+    <script src="timeline.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
