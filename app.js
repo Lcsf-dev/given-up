@@ -22,6 +22,7 @@
   // Cada marcação contém dois tempos e um texto. Aqui extraímos só o texto
   // para criar as linhas que vão aparecer no editor.
   const lines = track.cues.map(([, , text]) => text);
+  const indents = lines.map((text) => text.length - text.trimStart().length);
 
   // frame guarda o pedido de atualização pendente. hasStarted controla a
   // abertura e reachedEnd também cobre o fim definido na configuração do trecho.
@@ -103,7 +104,12 @@
     codeNodes.forEach((node, index) => {
       const { row } = node;
       row.classList.toggle('active', index === state.line && !state.done);
-      const characters = Math.ceil(lines[index].length * state.progress);
+      // O recuo aparece junto da letra inicial para que a frase comece
+      // visivelmente no instante marcado, mesmo quando a linha é indentada.
+      const indent = indents[index];
+      const characters =
+        indent +
+        Math.max(1, Math.ceil((lines[index].length - indent) * state.progress));
       const visible =
         index < state.line
           ? lines[index]

@@ -9,7 +9,7 @@ globalThis.codePlayerTrack = {
     start: 8.56,
     end: 25.76,
     // Índice em cues, contando a primeira linha como zero.
-    line: 6,
+    line: 4,
   },
   // Cada entrada é [instante de início, duração da digitação, texto exibido].
   // Mantenha as entradas em ordem pelo instante de início. A indentação dentro
@@ -18,21 +18,22 @@ globalThis.codePlayerTrack = {
   cues: [
     [0.0, 0.55, '// LINKIN PARK · GIVEN UP'],
     [0.55, 0.85, 'async function givenUp() {'],
-    [1.68, 1.15, '  put(me).outOf(my.misery);'],
-    [3.75, 1.25, '  put(me).outOf(my.misery)'],
-    [5.05, 0.4, '    .again();'],
-    [6.1, 1.55, '  put(me).outOf(my.misery);'],
-    [8.56, 0.0, '  await voice.scream();'],
+    // As duas entradas curtas precedem a palavra sustentada no grito.
+    [1.55, 1.15, '  put(me).outOf(my);'],
+    [4.4, 1.25, '  put(me).outOf(my);'],
+    [8.56, 0.0, '  await voice.scream(my.misery);'],
     [25.76, 0.0, ''],
-    [26.1, 0.75, '  me.giveUp();'],
-    [27.53, 1.05, '  me.sickOf(feeling);'],
-    [29.75, 0.75, '  isThere(nothing)'],
-    [30.55, 0.65, '    .youCanSay();'],
-    [32.45, 1.25, '  take(thisPain).allAway();'],
-    [34.85, 1.15, '  me.suffocate();'],
-    [37.2, 0.6, '  tellMe('],
-    [38.1, 1.05, '    whatsWrong.with(me)'],
-    [39.4, 0.25, '  );'],
-    [40.1, 0.0, '}'],
+    // As entradas do refrão seguem cada frase vocal, inclusive as pausas.
+    [26.3, 0.95, '  me.giveUp();'],
+    [30.83, 1.05, '  me.sickOf(feeling);'],
+    [32.92, 0.85, '  isThere(nothing)'],
+    [34.02, 0.75, '    .youCanSay();'],
+    [35.9, 1.25, '  take(thisPain).allAway();'],
+    [40.35, 1.15, '  me.suffocate();'],
+    [42.48, 0.6, '  tellMe('],
+    [43.48, 1.15, '    whatsWrong.with(me)'],
+    // O fechamento acompanha a saída da última nota sustentada.
+    [49.76, 0.0, '  );'],
+    [49.9, 0.0, '}'],
   ],
 };
