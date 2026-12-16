@@ -23,7 +23,6 @@ Uma homenagem ao Linkin Park em HTML, CSS e JavaScript. O player sincroniza um t
 | `imagens/favicon.png`         | Ícone exibido na aba do navegador.                                       |
 | `imagens/apresentacao.png`    | Captura da tela inicial exibida neste README.                            |
 | `imagens/previa-given-up.jpg` | Capa quadrada usada nas prévias de compartilhamento.                     |
-| `imagens/compartilhar.jpg`    | Capa horizontal anterior, guardada como referência.                      |
 
 O navegador carrega `track.js`, `timeline.js` e `app.js` nessa ordem. O tempo do MP3 orienta toda a animação. No recorte, a janela do grito vai de **8,56 s** a **25,76 s**, totalizando **17,20 s**.
 
