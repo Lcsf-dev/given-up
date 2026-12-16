@@ -48,7 +48,7 @@
     // Cada grupo da expressão identifica palavras que recebem uma cor em
     // style.css. O conteúdo exibido continua sendo texto, mesmo quando incompleto.
     const tokens =
-      /\b(async|function|await|const|if|true)\b|\b(ctx|me|voice|listener|pain|feeling|reply)\b|\b(misery|scream|giveUp|suffocate|fucking|fuck)\b|\b(givenUp|release|requestRelief|reject|wait|remove|explain)\b/g;
+      /\b(async|function|await)\b|\b(me|my|voice|feeling|nothing|thisPain|what)\b|\b(misery|scream|giveUp|suffocate|fucking|fuck)\b|\b(givenUp|release|put|outOf|emphasize|sickOf|isThere|youCanSay|take|allAway|tellMe|isWrongWith)\b/g;
     return escaped.replace(tokens, (word, keyword, object, property) => {
       const kind = keyword
         ? 'key'

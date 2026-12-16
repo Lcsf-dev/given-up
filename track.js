@@ -9,47 +9,50 @@ globalThis.codePlayerTrack = {
     start: 8.56,
     end: 25.76,
     // Índice em cues, contando a primeira linha como zero.
-    line: 10,
+    line: 13,
   },
   // Cada entrada é [instante de início, duração da digitação, texto exibido].
   // Mantenha as entradas em ordem pelo instante de início. A indentação dentro
   // das aspas é visível no editor e representa o recuo no código da apresentação.
   // Uma duração zero mostra a linha toda de uma vez. Texto vazio cria uma linha em branco.
-  // A função exibida recebe em ctx as ações fictícias da cena. Os trechos
-  // formam uma única função assíncrona, exibida pelo player como texto.
+  // As chamadas representam a cena em uma função assíncrona fictícia.
+  // As duas palavras enfatizadas aparecem inteiras nos seus pontos de entrada.
   cues: [
     [0.0, 0.0, '// LINKIN PARK · GIVEN UP'],
-    [0.06, 0.18, 'async function givenUp(ctx) {'],
+    [0.06, 0.18, 'async function givenUp() {'],
     // O recorte começa com a cauda da frase anterior.
-    [0.25, 0.54, "  ctx.voice.release('misery');"],
-    // As duas entradas são divididas para acompanhar a voz em grupos menores.
-    [1.55, 0.46, '  ctx.requestRelief({'],
-    [2.14, 0.58, '    from: ctx.misery });'],
-    [4.4, 0.46, '  ctx.requestRelief({'],
-    [5.03, 0.54, '    for:'],
-    [5.85, 0.28, '      ctx.me,'],
-    [6.27, 0.52, "    emphasis: 'fucking',"],
-    [7.4, 0.62, '    from: ctx.misery });'],
-    [8.56, 0.0, "  await ctx.voice.scream('misery');"],
+    [0.25, 0.54, '  voice.release(my.misery);'],
+    [1.35, 0.0, ''],
+    [1.55, 1.05, '  put(me).outOf(my);'],
+    [3.95, 0.0, ''],
+    // A repetição abre a chamada, passa pela ênfase e termina antes do grito.
+    [4.4, 0.74, '  put(me).outOf('],
+    [5.4, 0.43, '    emphasize('],
+    [6.14, 0.0, "      'fucking',"],
+    [7.4, 0.55, '      my.misery'],
+    [8.12, 0.0, '    )'],
+    [8.28, 0.0, '  );'],
+    [8.43, 0.0, ''],
+    [8.56, 0.0, '  await voice.scream(my.misery);'],
     [25.76, 0.0, ''],
     // As entradas do refrão separam as partes cantadas de cada frase.
-    [26.3, 0.95, '  ctx.me.giveUp();'],
-    [30.83, 0.53, '  ctx.me.reject('],
-    [31.62, 0.54, '    ctx.feeling);'],
-    [32.92, 0.45, '  const reply ='],
-    [33.44, 0.44, '    ctx.listener?.reply();'],
-    [34.02, 0.75, '  if (!reply) ctx.wait();'],
-    [35.9, 0.66, '  ctx.remove('],
-    [37.28, 0.82, '    ctx.pain, { all: true });'],
-    [40.35, 1.15, '  ctx.me.suffocate();'],
-    [42.48, 0.6, '  ctx.listener.explain({'],
-    // A pergunta também tem uma marcação própria para a palavra enfatizada.
-    [43.48, 0.36, '    question: {'],
-    [44.42, 0.52, "      emphasis: 'fuck',"],
-    [45.82, 0.74, "      topic: 'problem',"],
-    [46.9, 0.28, '      subject: ctx.me },'],
+    [26.3, 0.95, '  me.giveUp();'],
+    [30.83, 1.05, '  me.sickOf(feeling);'],
+    [32.74, 0.0, ''],
+    [32.92, 0.85, '  isThere(nothing)'],
+    [34.02, 0.75, '    .youCanSay();'],
+    [35.75, 0.0, ''],
+    [35.9, 0.66, '  take(thisPain)'],
+    [37.28, 0.82, '    .allAway();'],
+    [40.18, 0.0, ''],
+    [40.35, 1.15, '  me.suffocate();'],
+    [42.22, 0.0, ''],
+    [42.48, 0.6, '  tellMe('],
+    [43.48, 0.28, '    what'],
+    [44.46, 0.0, "      .emphasize('fuck')"],
+    [45.82, 1.12, '      .isWrongWith(me)'],
     // O fechamento acompanha a saída da última nota sustentada.
-    [49.76, 0.0, '  });'],
+    [49.76, 0.0, '  );'],
     [49.9, 0.0, '}'],
   ],
 };
