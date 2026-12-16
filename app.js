@@ -7,6 +7,9 @@
   const seek = $('seek');
   const player = $('player');
   const playButton = $('play');
+  const playSymbol = $('play-symbol');
+  const playLabel = $('play-label');
+  const muteButton = $('mute');
   const overlay = $('start-overlay');
   const status = $('status');
   const holdDuration = track.hold.end - track.hold.start;
@@ -14,7 +17,6 @@
   const lines = track.cues.map(([, , text]) => text);
   let frame = 0;
   let hasStarted = false;
-  let starting = false;
   let reachedEnd = false;
 
   // O MP3 e o controle de posição usam os mesmos limites definidos em track.js.
@@ -129,19 +131,20 @@
     );
     $('timecode').textContent =
       `${clock(state.time)} / ${clock(track.duration)}`;
-    playButton.innerHTML = playing
-      ? 'Ⅱ <span>Pausar</span>'
-      : state.done
-        ? '↺ <span>Repetir</span>'
-        : '▶︎ <span>Play</span>';
-    playButton.setAttribute(
-      'aria-label',
-      playing
-        ? 'Pausar apresentação'
-        : state.done
-          ? 'Repetir apresentação'
-          : 'Reproduzir apresentação',
-    );
+    // Mantém o conteúdo do botão estável entre o toque e o clique.
+    const label = playing ? 'Pausar' : state.done ? 'Repetir' : 'Play';
+    if (playLabel.textContent !== label) {
+      playLabel.textContent = label;
+      playSymbol.textContent = playing ? 'Ⅱ' : state.done ? '↺' : '▶';
+      playButton.setAttribute(
+        'aria-label',
+        playing
+          ? 'Pausar apresentação'
+          : state.done
+            ? 'Repetir apresentação'
+            : 'Reproduzir apresentação',
+      );
+    }
     overlay.hidden = hasStarted;
     $('terminal-state').textContent = state.done
       ? 'CONCLUÍDO'
@@ -177,15 +180,13 @@
   }
 
   async function togglePlayback() {
-    // Evita chamadas concorrentes a play enquanto o navegador inicia o áudio.
-    if (starting) return;
+    // O navegador já permite pausar enquanto ainda carrega o áudio.
     if (!audio.paused && !audio.ended) {
       audio.pause();
       status.textContent = 'Apresentação pausada.';
       return;
     }
 
-    starting = true;
     if (reachedEnd || audio.ended || audio.currentTime >= track.duration) {
       reachedEnd = false;
       audio.currentTime = 0;
@@ -193,12 +194,12 @@
 
     try {
       await audio.play();
-      status.textContent = 'Reproduzindo Given Up.';
-    } catch {
+      if (!audio.paused) status.textContent = 'Reproduzindo Given Up.';
+    } catch (error) {
+      // Pausar ou reiniciar antes do carregamento cancela a tentativa de Play.
+      if (error.name === 'AbortError') return;
       status.textContent =
         'Não foi possível tocar o trecho de Given Up. Verifique se o MP3 está na pasta audio.';
-    } finally {
-      starting = false;
     }
   }
 
@@ -207,6 +208,7 @@
 
   // Os eventos do áudio comandam o ciclo de renderização.
   audio.addEventListener('play', () => {
+    if (audio.paused) return;
     hasStarted = true;
     cancelAnimationFrame(frame);
     tick();
@@ -246,10 +248,13 @@
     render();
   });
 
-  $('mute').addEventListener('click', () => {
+  muteButton.addEventListener('click', () => {
     audio.muted = !audio.muted;
-    $('mute').setAttribute('aria-pressed', String(audio.muted));
-    $('mute').textContent = audio.muted ? 'Mudo' : 'Som';
+  });
+
+  audio.addEventListener('volumechange', () => {
+    muteButton.setAttribute('aria-pressed', String(audio.muted));
+    muteButton.title = audio.muted ? 'Reativar áudio' : 'Silenciar áudio';
   });
 
   $('fullscreen').addEventListener('click', async () => {

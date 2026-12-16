@@ -26,6 +26,6 @@ O navegador carrega `track.js`, `timeline.js` e `app.js` nessa ordem. O tempo do
 
 O projeto é estático e funciona sem etapa de compilação. Em **Settings → Pages**, selecione **Deploy from a branch**, a branch **main** e a pasta **/(root)**.
 
-## ✦ Créditos
+## 👤 Créditos
 
 Feito por [Lucas Fernandes](https://github.com/Lcsf-dev). A faixa **Given Up** é do Linkin Park. Este projeto é uma homenagem independente.

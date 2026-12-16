@@ -75,11 +75,6 @@ header {
   color: var(--muted);
   letter-spacing: 1.5px;
 }
-.spark {
-  color: var(--pink);
-  margin-left: 20px;
-  font-size: 22px;
-}
 .intro {
   padding: 53px 0 39px;
   display: flex;
@@ -388,6 +383,15 @@ h1 span {
 }
 .secondary:hover {
   border-color: #99728f;
+}
+#mute {
+  min-width: 48px;
+  display: grid;
+  place-items: center;
+}
+#mute[aria-pressed='false'] .volume-cross,
+#mute[aria-pressed='true'] .volume-waves {
+  display: none;
 }
 .scrub {
   flex: 1;
@@ -772,11 +776,6 @@ footer {
 
   .edition {
     text-align: right;
-  }
-
-  .spark {
-    margin-left: 6px;
-    font-size: 16px;
   }
 
   .primary,

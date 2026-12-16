@@ -9,6 +9,20 @@
       name="description"
       content="Uma apresentação interativa de JavaScript inspirada em Given Up. Aperte Play e veja a música em código."
     />
+    <!-- Esses metadados fornecem a capa para a prévia do link compartilhado. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Given Up · Code Player" />
+    <meta
+      property="og:description"
+      content="Uma apresentação interativa de JavaScript inspirada em Given Up. Aperte Play e veja a música em código."
+    />
+    <meta property="og:url" content="https://lcsf-dev.github.io/given-up/" />
+    <meta property="og:image" content="https://lcsf-dev.github.io/given-up/compartilhar.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Given Up · Code Player, com código animado e o cronômetro da apresentação." />
     <link rel="icon" type="image/png" href="favicon.png" />
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -21,7 +35,6 @@
         <span class="edition">
           Feito por
           <a href="https://github.com/Lcsf-dev" target="_blank" rel="noopener noreferrer">Lucas Fernandes</a>
-          <span class="spark" aria-hidden="true">✦</span>
         </span>
       </header>
       <section class="intro">
@@ -112,27 +125,38 @@
           </div>
         </div>
         <div class="transport">
-          <button class="primary" id="play" aria-label="Reproduzir">
-            ▶ <span>Play</span></button
-          ><button
+          <button class="primary" id="play" aria-label="Reproduzir apresentação">
+            <span id="play-symbol" aria-hidden="true">▶</span>
+            <span id="play-label">Play</span>
+          </button>
+          <button
             class="secondary"
             id="restart"
             aria-label="Reiniciar apresentação"
             title="Reiniciar"
           >
-            ↺</button
-          ><label class="scrub"
-            ><span class="sr-only">Posição da apresentação</span
-            ><input
+            ↺
+          </button>
+          <label class="scrub">
+            <span class="sr-only">Posição da apresentação</span>
+            <input
               id="seek"
               type="range"
               min="0"
               max="50.4"
               step="0.05"
-              value="0" /></label
-          ><span class="timecode" id="timecode">00:00 / 00:50</span
-          ><button class="secondary" id="mute" aria-pressed="false">Som</button
-          ><button class="secondary" id="focus" title="Modo foco">Foco</button>
+              value="0"
+            />
+          </label>
+          <span class="timecode" id="timecode">00:00 / 00:50</span>
+          <button class="secondary" id="mute" aria-label="Silenciar áudio" aria-pressed="false" title="Silenciar áudio">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4Z" />
+              <path class="volume-waves" d="M15 9a4.2 4.2 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12" />
+              <path class="volume-cross" d="m16 9 6 6m0-6-6 6" />
+            </svg>
+          </button>
+          <button class="secondary" id="focus" title="Modo foco">Foco</button>
         </div>
       </section>
       <div class="below-player">
